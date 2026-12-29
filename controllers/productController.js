@@ -45,7 +45,7 @@ exports.getProducts = async (req, res) => {
         })
         .skip(skip)
         .limit(limit)
-        .select('_id stock is_available inventory image_default title price description_short slug type_product order order_categorie');
+        .select('_id stock is_available image_default title price description_short slug');
 
         const totalProducts = await DomainProductModel.countDocuments({
             domain,
@@ -192,7 +192,7 @@ exports.searchProductsByTitle = async (req, res) => {
         const products = await DomainProductModel.find(filter)
             .skip(skip)
             .limit(limit)
-            .select('_id stock is_available inventory image_default title price description_short slug type_product order order_categorie');
+            .select('_id stock is_available image_default title price description_short slug');
 
         const totalProducts = await DomainProductModel.countDocuments(filter);
 
